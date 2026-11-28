@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mark’s Wheel — керамика ручной работы</title>
+
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#d9d3c4;--card:#cdc6b4;--ink:#34302a;--muted:#7a7262;--accent:#8c5e3f;--line:#bdb6a4;--fog:#eae6db}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#201e1a;--card:#2a2723;--ink:#e0d9c9;--muted:#968f80;--accent:#b98f68;--line:#3d392f;--fog:#2f2c26;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#201e1a;--card:#2a2723;--ink:#e0d9c9;--muted:#968f80;--accent:#b98f68;--line:#3d392f;--fog:#2f2c26;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif}
+body::before{content:"";position:absolute;inset:0 0 auto;height:560px;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 10% 0%,var(--fog),transparent),radial-gradient(ellipse 60% 50% at 100% 30%,var(--fog),transparent)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+header{padding:24px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;letter-spacing:.06em}
+nav{display:flex;gap:16px;align-items:center;font:15px system-ui,sans-serif}
+nav a{color:var(--muted);text-decoration:none}
+.hero{position:relative;padding:70px 0 24px}
+.enso{position:absolute;right:-30px;top:10px;width:min(62vw,300px);color:var(--accent);opacity:.22;pointer-events:none}
+h1{position:relative;font-weight:400;font-size:clamp(46px,13vw,92px);line-height:1;margin:0 0 14px;letter-spacing:.01em}
+.sub{position:relative;font-style:italic;font-size:24px;color:var(--accent);margin:0 0 18px}
+.hero p{position:relative;max-width:440px;color:var(--muted);margin:0;font-size:20px}
+.wave{display:block;width:100%;height:18px;color:var(--accent);opacity:.5;margin:34px 0}
+h2{font-weight:400;font-size:32px;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 26px;font:15px system-ui,sans-serif}
+.chip{background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;color:var(--muted);cursor:pointer;font:inherit}
+.chip.on{color:var(--ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:38px 22px;align-items:start}
+.grid .item:nth-child(even){margin-top:30px}
+.grid.ed{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.grid.ed .item:nth-child(even){margin-top:0}
+.pic{aspect-ratio:4/5;background:linear-gradient(155deg,var(--fog),var(--card));border-radius:3px 18px 4px 12px;overflow:hidden}
+.pic.wide{aspect-ratio:3/2}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding-top:10px;display:flex;flex-direction:column;gap:3px}
+.info b{font-weight:500;font-size:22px;line-height:1.2}
+.info span{color:var(--muted);font-size:17px;line-height:1.35}
+.price{font:15px system-ui,sans-serif;padding-top:4px}
+.ord{font:15px system-ui,sans-serif;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;margin-top:6px}
+.tag{font:14px system-ui,sans-serif;color:var(--muted);margin-top:6px}
+.sold .pic img{opacity:.5;filter:grayscale(.7)}
+.sold b,.sold span{opacity:.6}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);text-decoration:none;text-align:center;font:15px system-ui,sans-serif;cursor:pointer;border-radius:2px 10px 3px 8px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.note,.empty{color:var(--muted);margin-top:22px}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 24px;align-items:start}
+.shops .shop:nth-child(even){margin-top:22px}
+.shop .addr{color:var(--accent);text-decoration:none;font:16px system-ui,sans-serif;border-bottom:1px solid var(--line)}
+.contact p{margin:0 0 16px;color:var(--muted);font-size:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 28px;color:var(--muted);font:14px system-ui,sans-serif}
+.edit .info{gap:8px}
+.edit input[type=text],.edit select,.cats input{width:100%;padding:8px 10px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;font:15px system-ui,sans-serif}
+.edit label{font:15px system-ui,sans-serif;display:flex;gap:8px;align-items:center}
+.cats{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:0 0 26px;font:14px system-ui,sans-serif;color:var(--muted)}
+.cats div{display:flex;gap:8px}
+body{overflow-x:clip;counter-reset:s}
+.top,.foot{--ink:#ece3d0;--muted:#b6aa94;--accent:#d6ac80;--line:#5d5242;position:relative;color:var(--ink);background:radial-gradient(ellipse 80% 90% at 85% 5%,#5b4d3b,transparent 62%),radial-gradient(ellipse 70% 80% at 0% 100%,#483e2f,transparent),#332c22}
+.top{overflow:hidden;padding-bottom:70px}
+.fogd{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse 45% 35% at 30% 40%,rgba(236,227,208,.16),transparent),radial-gradient(ellipse 40% 30% at 75% 70%,rgba(236,227,208,.12),transparent);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(7%) scale(1.1)}}
+.top .wrap,.foot .wrap{z-index:2}
+.hero{padding:96px 0 40px}
+.enso{right:-40px;top:20px;width:min(78vw,430px);opacity:.28}
+.twig{position:absolute;right:6%;bottom:-6px;width:min(34vw,170px);color:var(--accent);opacity:.6;pointer-events:none}
+h1{font-size:clamp(54px,15vw,118px);letter-spacing:-.01em}
+.sub{font-size:26px}
+.hero p{font-size:21px}
+.edge{position:absolute;left:0;bottom:-1px;width:100%;height:46px;color:var(--bg);z-index:3}
+h2{font-size:40px;margin-bottom:22px}
+h2::before{counter-increment:s;content:"0" counter(s);display:block;font:12px system-ui,sans-serif;letter-spacing:.22em;color:var(--accent);margin-bottom:6px}
+.main>section{padding:6px 0}
+.chip{padding:5px 14px;border:1px solid var(--line);border-radius:2px 12px 3px 9px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.item,.shop,.quote{transition:opacity .7s,transform .7s}
+.rv{opacity:0;transform:translateY(16px)}
+.pic{position:relative;box-shadow:0 14px 30px -18px rgba(40,30,15,.5);transition:transform .4s}
+.ph{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);opacity:.45}
+.grid:not(.ed) .item:hover .pic{transform:translateY(-3px)}
+.foot{border-top:0;margin-top:56px;padding:54px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+.fl{font-size:46px;line-height:1;margin-bottom:8px}
+.foot p{margin:0 0 18px;color:var(--muted);font-style:italic;font-size:20px}
+.fk{display:flex;flex-wrap:wrap;gap:12px 22px;font:15px system-ui,sans-serif}
+.fk a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.fogd{animation:none}.rv{opacity:1;transform:none}}
+.care{font-style:italic;font-size:16px}
+.about p{margin:0 0 14px;max-width:560px;font-size:21px}
+.how{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:14px;max-width:560px}
+.how li{padding-left:16px;border-left:1px solid var(--accent);font-size:20px;line-height:1.45}
+.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 24px;align-items:start}
+.quote{margin:0;padding-left:16px;border-left:1px solid var(--accent)}
+.quote p{margin:0 0 8px;font-size:20px;font-style:italic;line-height:1.45;white-space:pre-line}
+.quote cite{font:15px system-ui,sans-serif;color:var(--muted);font-style:normal}
+.quote .pic{margin-bottom:12px}
+.ta{width:100%;padding:8px 10px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;font:16px/1.5 system-ui,sans-serif;resize:vertical}
+.add{min-height:110px;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:4px;font:16px system-ui,sans-serif;cursor:pointer;padding:10px}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 -22px;padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);font:14px system-ui,sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><div class="fogd"></div><div class="wrap">
+  <header>
+    <div class="logo">mark’s wheel</div>
+    <nav id="nav"><a href="#shop">Изделия</a><a href="#about">О мастерской</a><a href="#contact">Купить</a></nav>
+  </header>
+
+  <section class="hero">
+    <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path d="M104 22C150 14 188 56 180 104C172 158 112 188 66 164C22 140 14 76 52 42C72 24 96 20 120 26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path></svg>
+    <h1>mark’s wheel</h1>
+    <div class="sub">керамика ручной работы</div>
+    <p>Я осознанно оставляю след глины — это часть истории вещи.</p>
+    <svg class="twig" viewBox="0 0 120 200" aria-hidden="true"><path d="M60 198C58 150 66 100 52 20" fill="none" stroke="currentColor" stroke-width="2"></path><g fill="currentColor" fill-opacity=".5"><path d="M60 150C30 148 14 130 10 110C38 112 58 128 60 150Z"></path><path d="M62 120C90 112 106 94 110 74C82 78 64 96 62 120Z"></path><path d="M57 86C30 80 20 62 20 44C44 50 58 64 57 86Z"></path><path d="M54 52C76 44 86 28 86 12C66 18 54 32 54 52Z"></path></g></svg>
+  </section>
+  </div>
+  <svg class="edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28C120 6 250 44 420 24S760 6 940 26 1120 34 1200 20V46H0Z" fill="currentColor"></path></svg>
+</div>
+<div class="wrap main">
+
+  <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C20 2 34 15 58 8S92 3 120 10 160 14 190 8 232 2 262 9 310 15 336 8 380 4 400 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+  <section id="shop">
+    <h2>Изделия</h2>
+    <div id="cats" class="cats"></div>
+    <div id="chips" class="chips"></div>
+    <div id="grid" class="grid"></div>
+    <p class="note">Каждая вещь лепится вручную, поэтому форма и оттенок немного отличаются от фото. Это и есть её характер. Если у изделия есть особенности ухода, они указаны в карточке.</p>
+  </section>
+
+  <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C20 2 34 15 58 8S92 3 120 10 160 14 190 8 232 2 262 9 310 15 336 8 380 4 400 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+  <section id="about" class="about">
+    <h2>О мастерской</h2>
+    <div id="aboutText"></div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C20 2 34 15 58 8S92 3 120 10 160 14 190 8 232 2 262 9 310 15 336 8 380 4 400 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+  <section id="shopsec">
+    <h2>Где купить вживую</h2>
+    <div id="shops" class="shops"></div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C20 2 34 15 58 8S92 3 120 10 160 14 190 8 232 2 262 9 310 15 336 8 380 4 400 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+  <div id="revwrap" hidden="">
+    <section>
+      <h2>Отзывы</h2>
+      <div id="revs" class="rev"></div>
+    </section>
+    <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C20 2 34 15 58 8S92 3 120 10 160 14 190 8 232 2 262 9 310 15 336 8 380 4 400 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+  </div>
+
+  <section class="contact" id="contact">
+    <h2>Как купить</h2>
+    <ul class="how">
+      <li>Напишите мне в Telegram — подскажу, что есть в наличии, и мы договоримся.</li>
+      <li>Заберите изделие на одной из точек из раздела «Где купить вживую».</li>
+      <li>Или закажите доставку: я отправлю удобным для вас способом, доставка за ваш счёт.</li>
+    </ul>
+    <div class="links">
+      <a class="btn" href="https://t.me/ne_2da_blin">Написать в Telegram</a>
+      <a class="btn alt" href="tel:+79194105344">8 919 410-53-44</a>
+      <a class="btn alt" href="https://t.me/marks_wheel">Канал в Telegram</a>
+      <a class="btn alt" href="https://vk.ru/marks_whell">ВКонтакте</a>
+    </div>
+  </section>
+
+</div>
+<footer class="foot"><div class="wrap"><div class="fl">mark’s wheel</div><p>керамика ручной работы</p><div class="fk"><a href="https://t.me/marks_wheel">Telegram</a><a href="https://vk.ru/marks_whell">ВКонтакте</a><a href="tel:+79194105344">8 919 410-53-44</a></div></div></footer>
+
+<script id="data" type="application/json">{"cats":[{"id":"k1","n":"Набор для китайской чайной церемонии"},{"id":"k2","n":"Пиала"},{"id":"k3","n":"Гайвань"},{"id":"k4","n":"Чахэ"}],"items":[{"id":"a1","c":"k1","n":"Набор «Туман»","d":"Гайвань, чахэ и пиалы","p":"","img":"","a":true},{"id":"a2","c":"k2","n":"Пиала «Песок»","d":"Ручная работа","p":"","img":"","a":true},{"id":"a3","c":"k3","n":"Гайвань «Глина»","d":"Ручная работа","p":"","img":"","a":true},{"id":"a4","c":"k4","n":"Чахэ «Волна»","d":"Ручная работа","p":"","img":"","a":true},{"id":"a5","c":"k1","n":"Набор «Мох»","d":"Гайвань, чахэ и пиалы","p":"","img":"","a":true},{"id":"a6","c":"k2","n":"Пиала «Зола»","d":"Ручная работа","p":"","img":"","a":true},{"id":"a7","c":"k3","n":"Гайвань «Река»","d":"Ручная работа","p":"","img":"","a":true},{"id":"a8","c":"k4","n":"Чахэ «Камень»","d":"Ручная работа","p":"","img":"","a":true}],"shops":[{"id":"s1","n":"Твоя Моя","addr":"Девическая ул., 3","img":""},{"id":"s2","n":"Флигиль, кофейня «Блик»","addr":"Девическая ул., 8","img":""}],"reviews":[],"about":"Меня зовут Александра, и это моя мастерская.\n\nЯ леплю керамику руками и люблю в ней неидеальное: неровный край, след пальцев, оттенок, который каждый раз получается чуть другим. Для меня в этом и есть красота — в природности глины и в спокойствии вещи, которая не стремится быть безупречной.\n\nМне важно, чтобы посуда была приятной в руках и рядом с ней хотелось замедлиться. Я осознанно оставляю след глины — это часть истории вещи."}</script>
+<script>
+var ABOUT=["Меня зовут Александра, и это моя мастерская.","Я леплю керамику руками и люблю в ней неидеальное: неровный край, след пальцев, оттенок, который каждый раз получается чуть другим. Для меня в этом и есть красота — в природности глины и в спокойствии вещи, которая не стремится быть безупречной.","Мне важно, чтобы посуда была приятной в руках и рядом с ней хотелось замедлиться. Я осознанно оставляю след глины — это часть истории вещи."].join("\n\n"),RAW=document.getElementById("data").textContent,S=load(),edit=false,cur="all",art=null,assets=null,bar=null;
+function load(){var s=JSON.parse(RAW);s.reviews=s.reviews||[];if(s.about==null)s.about=ABOUT;return s}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function pic(p,o){p.textContent="";if(/^data:image\/jpeg;base64,/.test(o.img||"")){var m=document.createElement("img");m.src=o.img;m.alt=o.n||"";m.loading="lazy";p.appendChild(m)}else if("c" in o)p.insertAdjacentHTML("beforeend",ph(o.n||""))}
+function mixed(){
+  var g=S.cats.map(function(c){return S.items.filter(function(i){return i.c===c.id})});
+  g.push(S.items.filter(function(i){return !S.cats.some(function(c){return c.id===i.c})}));
+  var out=[],n=Math.max.apply(null,g.map(function(a){return a.length}).concat(0));
+  for(var r=0;r<n;r++)g.forEach(function(a){if(a[r])out.push(a[r])});
+  return out}
+function card(it){
+  var c=el("div","item"+(it.a?"":" sold")),p=el("div","pic"),i=el("div","info");
+  pic(p,it);c.appendChild(p);
+  i.appendChild(el("b",null,it.n));
+  if(it.d)i.appendChild(el("span",null,it.d));
+  if(it.care)i.appendChild(el("span","care","Уход: "+it.care));
+  if(it.p)i.appendChild(el("div","price",it.p));
+  if(it.a){var a=el("a","ord","заказать →");a.href="https://t.me/ne_2da_blin?text="+encodeURIComponent("Здравствуйте! Хочу заказать: "+it.n);i.appendChild(a)}
+  else i.appendChild(el("div","tag","нет в наличии"));
+  c.appendChild(i);return c}
+function shopCard(h){
+  var c=el("div","shop"),p=el("div","pic wide"),i=el("div","info");
+  pic(p,h);c.appendChild(p);i.appendChild(el("b",null,h.n));
+  if(h.addr){var a=el("a","addr",h.addr);a.href="https://yandex.ru/maps/?text="+encodeURIComponent(h.addr);i.appendChild(a)}
+  c.appendChild(i);return c}
+function field(ph,v,set){var f=document.createElement("input");f.type="text";f.placeholder=ph;f.value=v||"";f.oninput=function(){set(f.value)};return f}
+function shrink(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,"image/jpeg",.78)})})}
+function uploader(o,p){
+  var w=el("span"),f=document.createElement("input");f.type="file";f.accept="image/*";f.hidden=true;
+  var b=el("button","btn alt",o.img?"Заменить фото":"Добавить фото");b.type="button";
+  b.onclick=function(){f.click()};
+  f.onchange=function(){
+    if(!f.files[0])return;b.textContent="Загрузка…";
+    shrink(f.files[0]).then(function(x){return assets.upload(x)}).then(function(r){o.img=r.id;pic(p,o);b.textContent="Заменить фото"}).catch(function(){b.textContent="Не вышло, ещё раз"})};
+  w.appendChild(b);w.appendChild(f);return w}
+function delBtn(txt,fn){var d=el("button","btn alt","Удалить");d.type="button";d.onclick=function(){if(confirm(txt))fn()};return d}
+function editCard(it){
+  var c=el("div","item edit"),p=el("div","pic"),i=el("div","info");
+  pic(p,it);c.appendChild(p);
+  if(assets)i.appendChild(uploader(it,p));
+  i.appendChild(field("Название",it.n,function(v){it.n=v}));
+  i.appendChild(field("Описание",it.d,function(v){it.d=v}));
+  i.appendChild(field("Уход за этим изделием",it.care,function(v){it.care=v}));
+  i.appendChild(field("Цена, например 1 500 ₽",it.p,function(v){it.p=v}));
+  var s=document.createElement("select"),o0=el("option",null,"— без категории");o0.value="";s.appendChild(o0);
+  S.cats.forEach(function(k){var o=el("option",null,k.n);o.value=k.id;s.appendChild(o)});
+  s.value=it.c||"";s.onchange=function(){it.c=s.value};i.appendChild(s);
+  var l=el("label"),k=document.createElement("input");k.type="checkbox";k.checked=!!it.a;k.onchange=function(){it.a=k.checked};
+  l.appendChild(k);l.appendChild(document.createTextNode("В наличии"));i.appendChild(l);
+  i.appendChild(delBtn("Удалить «"+(it.n||"без названия")+"»?",function(){S.items.splice(S.items.indexOf(it),1);render()}));
+  c.appendChild(i);return c}
+function shopEdit(h){
+  var c=el("div","shop edit"),p=el("div","pic wide"),i=el("div","info");
+  pic(p,h);c.appendChild(p);
+  if(assets)i.appendChild(uploader(h,p));
+  i.appendChild(field("Название места",h.n,function(v){h.n=v}));
+  i.appendChild(field("Адрес",h.addr,function(v){h.addr=v}));
+  i.appendChild(delBtn("Удалить «"+(h.n||"без названия")+"»?",function(){S.shops.splice(S.shops.indexOf(h),1);render()}));
+  c.appendChild(i);return c}
+function area(ph,v,set,h){var f=document.createElement("textarea");f.className="ta";f.placeholder=ph;f.value=v||"";f.style.minHeight=(h||80)+"px";f.oninput=function(){set(f.value)};return f}
+function revCard(v){
+  var c=el("blockquote","quote");
+  if(v.img){var p=el("div","pic wide");pic(p,v);c.appendChild(p)}
+  c.appendChild(el("p",null,v.t));
+  if(v.n)c.appendChild(el("cite",null,"— "+v.n));
+  return c}
+function revEdit(v){
+  var c=el("div","item edit"),p=el("div","pic wide"),i=el("div","info");
+  pic(p,v);c.appendChild(p);
+  if(assets)i.appendChild(uploader(v,p));
+  i.appendChild(area("Текст отзыва",v.t,function(x){v.t=x},110));
+  i.appendChild(field("Имя автора",v.n,function(x){v.n=x}));
+  i.appendChild(delBtn("Удалить этот отзыв?",function(){S.reviews.splice(S.reviews.indexOf(v),1);render()}));
+  c.appendChild(i);return c}
+function extras(){
+  var a=$("aboutText");a.textContent="";$("about").hidden=!edit&&!(S.about||"").trim();
+  if(edit)a.appendChild(area("Текст о мастерской. Абзацы разделяйте пустой строкой.",S.about,function(v){S.about=v},220));
+  else S.about.split(/\n\s*\n/).forEach(function(t){if(t.trim())a.appendChild(el("p",null,t.trim()))});
+  var r=$("revs");r.textContent="";$("revwrap").hidden=!edit&&!S.reviews.length;
+  S.reviews.forEach(function(v){r.appendChild(edit?revEdit(v):revCard(v))});
+  if(edit)r.appendChild(addBtn("+ Добавить отзыв",function(){S.reviews.push({id:uid(),t:"",n:"",img:""});render()}))}
+var SH={bowl:'<path d="M20 58H80C80 86 66 100 50 100S20 86 20 58Z"/>',gai:'<path d="M26 50C30 30 70 30 74 50Z"/><circle cx="50" cy="28" r="3.5"/><path d="M24 54H76C76 82 64 96 50 96S24 82 24 54Z"/>',che:'<path d="M32 36H68L65 92C65 98 35 98 35 92Z"/><path d="M68 44L84 38V45L68 56Z"/>',set:'<g transform="translate(-4 8) scale(.7)"><path d="M26 50C30 30 70 30 74 50Z"/><path d="M24 54H76C76 82 64 96 50 96S24 82 24 54Z"/></g><path d="M62 70H92C92 90 84 98 77 98S62 90 62 70Z"/><path d="M6 76H34C34 92 28 98 20 98S6 92 6 76Z"/>'};
+function ph(n){var k=/набор/i.test(n)?"set":/гайван/i.test(n)?"gai":/чах/i.test(n)?"che":"bowl";return '<svg class="ph" viewBox="0 0 100 125" aria-hidden="true" fill="currentColor"><ellipse cx="50" cy="102" rx="34" ry="3.5" opacity=".35"/>'+SH[k]+'</svg>'}
+var IO=null;
+function reveal(){if(edit||!window.IntersectionObserver)return;if(!IO)IO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("rv");IO.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(".item,.shop,.quote").forEach(function(n){n.classList.add("rv");IO.observe(n)})}
+function addBtn(txt,fn){var a=el("button","add",txt);a.type="button";a.onclick=fn;return a}
+function chips(){
+  var c=$("chips");c.textContent="";if(edit)return;
+  var ids=S.cats.filter(function(k){return S.items.some(function(i){return i.c===k.id})});
+  if(cur!=="all"&&!ids.some(function(k){return k.id===cur}))cur="all";
+  if(ids.length<2)return;
+  [{id:"all",n:"Все"}].concat(ids).forEach(function(k){
+    var b=el("button","chip"+(k.id===cur?" on":""),k.n);b.type="button";b.onclick=function(){cur=k.id;render()};c.appendChild(b)})}
+function catsPanel(){
+  var c=$("cats");c.textContent="";if(!edit)return;
+  c.appendChild(el("div",null,"Категории (их можно переименовать, добавить, удалить)"));
+  S.cats.forEach(function(k){
+    var r=el("div");r.appendChild(field("Название категории",k.n,function(v){k.n=v}));
+    r.appendChild(delBtn("Удалить категорию «"+(k.n||"")+"»? Товары останутся, но без категории.",function(){S.cats.splice(S.cats.indexOf(k),1);render()}));
+    c.appendChild(r)});
+  var a=el("button","btn alt","+ Категория");a.type="button";a.style.alignSelf="flex-start";
+  a.onclick=function(){S.cats.push({id:uid(),n:"Новая категория"});render()};c.appendChild(a)}
+function render(){
+  var g=$("grid");g.textContent="";g.className=edit?"grid ed":"grid";
+  chips();catsPanel();
+  var list=edit?S.items:(cur==="all"?mixed():S.items.filter(function(i){return i.c===cur}));
+  list.forEach(function(it){g.appendChild(edit?editCard(it):card(it))});
+  if(edit)g.appendChild(addBtn("+ Добавить товар",function(){S.items.push({id:uid(),c:S.cats.length?S.cats[0].id:"",n:"Новое изделие",d:"",p:"",img:"",a:true});render()}));
+  else if(!list.length)g.appendChild(el("p","empty","Скоро здесь появятся изделия."));
+  var s=$("shops");s.textContent="";$("shopsec").hidden=!edit&&!S.shops.length;
+  S.shops.forEach(function(h){s.appendChild(edit?shopEdit(h):shopCard(h))});
+  if(edit)s.appendChild(addBtn("+ Добавить место",function(){S.shops.push({id:uid(),n:"Новое место",addr:"",img:""});render()}));
+  extras();reveal();
+  if(bar)bar.hidden=!edit}
+function save(btn){
+  btn.disabled=true;btn.textContent="Готовлю файл…";
+  var c=document.documentElement.cloneNode(true);
+  c.querySelector("#data").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+  ["cats","chips","grid","shops","aboutText","revs"].forEach(function(i){c.querySelector("#"+i).textContent=""});
+  c.querySelector("#grid").className="grid";
+  c.querySelectorAll("style").forEach(function(n){if(n.textContent.indexOf("artifact-sync")>-1)n.remove()});
+  c.querySelectorAll("[data-ui]").forEach(function(n){n.remove()});
+  var html="<!DOCTYPE html>\n"+c.outerHTML,a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="index.html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){btn.disabled=false;btn.textContent="Скачать сайт"},800)}
+function mountAdmin(){
+  var b=el("button","btn alt","Править каталог");b.type="button";b.setAttribute("data-ui","");
+  b.onclick=function(){edit=true;render();$("shop").scrollIntoView()};
+  $("nav").appendChild(b);
+  bar=el("div","bar");bar.setAttribute("data-ui","");bar.hidden=true;
+  var s=el("button","btn","Скачать сайт");s.type="button";s.onclick=function(){save(s)};
+  var x=el("button","btn alt","Отмена");x.type="button";x.onclick=function(){S=load();edit=false;render()};
+  bar.appendChild(s);bar.appendChild(x);bar.appendChild(el("span",null,"Скачайте файл и загрузите его на хостинг вместо старого index.html"));
+  document.querySelector(".main").appendChild(bar)}
+render();
+function readJpeg(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r({id:f.result})};f.readAsDataURL(b)})}
+if(location.hash==="#admin"){assets={upload:readJpeg};art=true;mountAdmin()}
+</script>
+
+
+</body></html>
